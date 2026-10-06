@@ -15,14 +15,15 @@
  * SETUP: see growth-plan/06-integrations-setup.md. Quick version:
  *   1. Make a Google Sheet (signed in as whistleclean100@gmail.com).
  *   2. Extensions → Apps Script → paste this file → Save.
- *   3. Edit SECRET below to a long random string.
+ *   3. In Project Settings → Script properties, set WHISTLE_CLEAN_WEBHOOK_TOKEN
+ *      to a new long random value matching Railway's QUOTE_WEBHOOK_TOKEN.
  *   4. Deploy → New deployment → Web app → Execute as: Me → Who has access: Anyone.
  *   5. Copy the Web app URL. Put it (with ?token=YOUR_SECRET appended for the
  *      Calendly webhook) where the guide says.
  */
 
 // ===== CONFIG — EDIT THESE =====
-var SECRET = 'Yt9sMOrazQSF18D2N5xiHKRoGgCTW3dE'; // must match the server's QUOTE_WEBHOOK_TOKEN
+var SECRET = PropertiesService.getScriptProperties().getProperty('WHISTLE_CLEAN_WEBHOOK_TOKEN') || '';
 var NOTIFY_EMAIL = 'whistleclean100@gmail.com';
 var SHEET_NAME = 'Leads';
 var SHEET_ID = '';   // REQUIRED if this script is NOT bound to the Sheet: the long
@@ -44,7 +45,7 @@ function doPost(e) {
       data = JSON.parse(e.postData.contents);
     }
     if (!token && data.token) token = data.token;
-    if (SECRET && token !== SECRET) {
+    if (!SECRET || token !== SECRET) {
       return jsonOut({ ok: false, error: 'unauthorized' });
     }
 

@@ -9,7 +9,13 @@
  * to localStorage and seeded from the browser language on first visit. The
  * <html lang> attribute is kept in sync for SEO/accessibility.
  */
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 
 type Lang = "en" | "es";
 
@@ -26,8 +32,12 @@ const STORAGE_KEY = "wc-lang";
 
 function getInitialLang(): Lang {
   if (typeof window === "undefined") return "en";
-  const saved = window.localStorage.getItem(STORAGE_KEY);
-  if (saved === "en" || saved === "es") return saved;
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === "en" || saved === "es") return saved;
+  } catch {
+    /* The site must still render when browser storage is disabled. */
+  }
   const browser = window.navigator.language?.toLowerCase() ?? "";
   return browser.startsWith("es") ? "es" : "en";
 }
@@ -45,7 +55,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [lang]);
 
   const setLang = (l: Lang) => setLangState(l);
-  const toggle = () => setLangState((prev) => (prev === "en" ? "es" : "en"));
+  const toggle = () => setLangState(prev => (prev === "en" ? "es" : "en"));
   const t = (en: string, es: string) => (lang === "es" ? es : en);
 
   return (
@@ -58,6 +68,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 // eslint-disable-next-line react-refresh/only-export-components
 export function useLanguage() {
   const ctx = useContext(LanguageContext);
-  if (!ctx) throw new Error("useLanguage must be used within a LanguageProvider");
+  if (!ctx)
+    throw new Error("useLanguage must be used within a LanguageProvider");
   return ctx;
 }
