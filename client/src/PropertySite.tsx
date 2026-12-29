@@ -17,7 +17,6 @@ import {
   CalendarDays,
   Droplets,
   Wind,
-  Layers,
   MessageSquare,
 } from "lucide-react";
 import { LanguageProvider, useLanguage } from "./contexts/LanguageContext";
@@ -261,7 +260,6 @@ function ServiceCards({ all = false }: { all?: boolean }) {
     CalendarDays,
     Wind,
     Droplets,
-    Layers,
     Wind,
   ];
   return (
@@ -677,8 +675,8 @@ function Home() {
           </div>
           <p>
             {t(
-              "Odor control, clean-water extraction, pressure washing and vent cleaning. The team assesses suitability and confirms the quote before scheduling.",
-              "Control de olores, extracción de agua limpia, lavado a presión y limpieza de ventilas. Evaluamos las condiciones y confirmamos la cotización antes de programar."
+              "Odor control, clean-water extraction and vent cleaning. The team assesses suitability and confirms the quote before scheduling.",
+              "Control de olores, extracción de agua limpia y limpieza de ventilas. Evaluamos las condiciones y confirmamos la cotización antes de programar."
             )}
           </p>
           <a className="wc-text-link" href="/services#specialty">
@@ -932,8 +930,8 @@ function Pricing() {
               </h2>
               <p>
                 {t(
-                  "Recurring common areas, odor treatment, clean-water extraction, pressure washing and vent work are quoted after assessment. Send the areas, conditions and frequency you have in mind.",
-                  "Cotizamos áreas comunes recurrentes, tratamiento de olores, extracción de agua limpia, lavado a presión y ventilas después de evaluar. Indique áreas, condiciones y frecuencia."
+                  "Recurring common areas, odor treatment, clean-water extraction and vent work are quoted after assessment. Send the areas, conditions and frequency you have in mind.",
+                  "Cotizamos áreas comunes recurrentes, tratamiento de olores, extracción de agua limpia y ventilas después de evaluar. Indique áreas, condiciones y frecuencia."
                 )}
               </p>
             </div>

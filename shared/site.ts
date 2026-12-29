@@ -172,37 +172,6 @@ export const services: Service[] = [
     ],
   },
   {
-    id: "pressure",
-    slug: "pressure-washing-san-antonio",
-    title: ["Pressure washing", "Lavado a presión"],
-    short: [
-      "A cleaner approach to your common spaces.",
-      "Áreas exteriores más limpias y cuidadas.",
-    ],
-    intro: [
-      "Exterior cleaning for property surfaces and common areas. A walk-through determines the surface, access, condition and water-handling requirements before pricing.",
-      "Limpieza exterior de superficies y áreas comunes. Una visita permite revisar superficies, acceso, condiciones y manejo del agua antes de cotizar.",
-    ],
-    items: [
-      [
-        "Walkways and suitable exterior common-area surfaces",
-        "Andadores y superficies exteriores aptas de áreas comunes",
-      ],
-      [
-        "Surface condition and access reviewed first",
-        "Revisión previa de la superficie y el acceso",
-      ],
-      [
-        "Additional areas need approval before work",
-        "Las áreas adicionales requieren aprobación previa",
-      ],
-    ],
-    note: [
-      "Quote required. Surface suitability and wastewater handling are part of the assessment.",
-      "Requiere cotización. Evaluamos la compatibilidad de la superficie y el manejo del agua residual.",
-    ],
-  },
-  {
     id: "vents",
     slug: "vent-cleaning-san-antonio",
     title: ["Dryer vents & air ducts", "Ventilas de secadora y ductos de aire"],
@@ -245,7 +214,7 @@ export const pageMeta: Record<string, { title: string; description: string }> =
     "/services": {
       title: "Property Cleaning Services | Whistle Clean San Antonio",
       description:
-        "Apartment deep cleaning, carpets, common areas, odor treatment, vents, pressure washing and clean-water extraction. Scope approved before work.",
+        "Apartment deep cleaning, carpets, common areas, odor treatment, vents and clean-water extraction. Scope approved before work.",
     },
     "/pricing": {
       title: "Apartment & Carpet Cleaning Prices | Whistle Clean San Antonio",

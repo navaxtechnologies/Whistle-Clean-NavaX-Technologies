@@ -5,13 +5,13 @@ Prepared 2026-10-06 on branch `codex/property-client-growth`. Not published.
 ## Implemented
 
 - Navy, gold and warm-neutral responsive design with direct call/text/quote actions.
-- Seven substantive service pages: apartment, carpet, common areas, odor, extraction, pressure washing and vents.
+- Six substantive service pages: apartment, carpet, common areas, odor, extraction and vents.
 - Standard apartment and carpet rates, including $20 spot treatment and $25 heavy-soil add-on. Existing property agreements override general rates. Unresolved specialty rates require a quote.
 - Recurring-property plan and multi-service inquiry paths. Selected service transfers into the quote form.
 - Optional property, preferred date, referral and campaign context delivered through the existing message field; no webhook schema migration needed.
 - Genuine existing job photography. Only the visually matched bathroom pair is presented as before/after. No generated results or invented testimonials.
 - English/Spanish interface, scope disclosures, accessible labels, required-field validation and language-aware success/error feedback.
-- Unique server-delivered titles, descriptions, canonical/OG tags and dynamic sitemap for 15 pages.
+- Unique server-delivered titles, descriptions, canonical/OG tags and dynamic sitemap for 14 pages.
 - Working privacy/terms pages and an estimate-call page that does not promise a cleaning appointment.
 - Delivery timeout, strict inquiry acknowledgement, rate limit, input validation and generic parser errors. No customer details in application logs.
 - Removed development session-replay/debug collection and fake-success form handler.
@@ -31,7 +31,7 @@ npm start
 
 Local preview: http://127.0.0.1:4317. Without a configured webhook, the form intentionally reports delivery unavailable and keeps entered details.
 
-The integration test starts a local mock receiver and server; it never submits to the live CRM, email or calendar. It verifies all 15 routes, unique metadata, redirects, 404/noindex, API method guards, security headers, validation, acknowledgement errors, rate limits and forwarding of service/referral context.
+The integration test starts a local mock receiver and server; it never submits to the live CRM, email or calendar. It verifies all 14 routes, unique metadata, redirects, 404/noindex, API method guards, security headers, validation, acknowledgement errors, rate limits and forwarding of service/referral context.
 
 ## Before production
 
