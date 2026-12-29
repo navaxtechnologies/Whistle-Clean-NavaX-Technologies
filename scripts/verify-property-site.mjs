@@ -62,7 +62,11 @@ try {
       /<loc>https:\/\/www\.whistlecleantexas\.com([^<]*)<\/loc>/g
     ),
   ].map(match => match[1]);
-  assert.equal(routes.length, 15);
+  assert.equal(routes.length, 14);
+  assert.doesNotMatch(sitemap, /pressure-washing/i);
+  const retired = await fetch(base + "/pressure-washing-san-antonio", { redirect: "manual" });
+  assert.equal(retired.status, 404);
+  assert.equal(retired.headers.get("x-robots-tag"), "noindex");
   const titles = new Set();
   for (const route of routes) {
     const response = await fetch(base + route);
@@ -88,7 +92,7 @@ try {
     assert.ok(response.headers.get("content-security-policy"));
     assert.equal(response.headers.get("x-frame-options"), "DENY");
   }
-  assert.equal(titles.size, 15, "Every route has unique metadata");
+  assert.equal(titles.size, 14, "Every route has unique metadata");
   const redirect = await fetch(base + "/pricing/?ref=test", {
     redirect: "manual",
   });
@@ -161,7 +165,7 @@ try {
     /qa@example.test|Synthetic QA|LOCAL-TEST-ONLY|Property: QA/
   );
   console.log(
-    "PASS: 15 routes and unique metadata; redirects; 404/API guards; security headers; valid/invalid dates; mock delivery; referral/service context; acknowledgement failures; rate limit; no PII in server logs."
+    "PASS: 14 routes and unique metadata; redirects; 404/API guards; security headers; valid/invalid dates; mock delivery; referral/service context; acknowledgement failures; rate limit; no PII in server logs."
   );
 } finally {
   child.kill();
